@@ -1293,44 +1293,59 @@ class VeritasApp {
           display: inline-block;
         }
         .nav-dropdown-btn {
-          background: none;
-          border: none;
+          background: transparent;
+          border: 1px solid transparent;
           color: var(--text-secondary);
           cursor: pointer;
-          padding: 0;
+          padding: 0.45rem 0.8rem;
           font-size: 1rem;
           font-weight: 500;
-          transition: color 0.2s;
+          transition: color 0.2s, background-color 0.2s, border-color 0.2s;
           font-family: inherit;
+          border-radius: var(--radius-sm, 6px);
         }
         .nav-dropdown-btn:hover, .nav-dropdown-btn.active {
-          color: var(--primary-color);
+          color: var(--text-primary);
+          background: rgba(255, 255, 255, 0.06);
+          border-color: rgba(255, 255, 255, 0.10);
         }
         .nav-dropdown-content {
           display: none;
           position: absolute;
-          background: white;
-          min-width: 200px;
-          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-          border-radius: 8px;
-          z-index: 1000;
-          border: 1px solid #e5e7eb;
-          top: 100%;
-          left: 0;
+          background: var(--surface-strong, rgba(255, 255, 255, 0.96));
+          min-width: 240px;
+          max-width: min(360px, 92vw);
+          max-height: min(60vh, 420px);
+          overflow: auto;
+          box-shadow: var(--shadow-md, 0 18px 45px rgba(0, 0, 0, 0.18));
+          border-radius: var(--radius-md, 10px);
+          z-index: 2000;
+          border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+          top: calc(100% + 0.6rem);
+          right: 0;
+          left: auto;
+          padding: 0.25rem 0;
+        }
+        @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+          .nav-dropdown-content {
+            -webkit-backdrop-filter: blur(var(--blur, 14px));
+            backdrop-filter: blur(var(--blur, 14px));
+          }
         }
         .nav-dropdown.open .nav-dropdown-content {
           display: block;
         }
         .nav-dropdown-content a {
-          color: #374151;
-          padding: 0.75rem 1rem;
+          color: var(--text-secondary);
+          padding: 0.6rem 0.9rem;
           text-decoration: none;
           display: block;
-          border-bottom: 1px solid #f3f4f6;
-          transition: background-color 0.2s;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          transition: background-color 0.2s, color 0.2s;
         }
         .nav-dropdown-content a:hover {
-          background: #f8fafc;
+          background: rgba(255, 255, 255, 0.08);
+          color: var(--text-primary);
         }
         .nav-dropdown-content a:last-child {
           border-bottom: none;
@@ -1340,9 +1355,10 @@ class VeritasApp {
             position: static;
             display: none;
             box-shadow: none;
-            border: none;
-            background: #f8fafc;
+            border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+            background: var(--surface, rgba(255, 255, 255, 0.96));
             margin-top: 0.5rem;
+            max-width: 100%;
           }
           .nav-dropdown.open .nav-dropdown-content {
             display: block;

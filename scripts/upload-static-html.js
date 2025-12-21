@@ -8,10 +8,12 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const BUCKET = process.env.R2_BUCKET_NAME || 'veritas-docs-production-storage';
 
 const files = [
+  'landing.html',
   'activate-keypack.html',
   'login-keypack.html',
   'docs.html',
   'cloudflare-resources.html',
+  'styles.css',
 ];
 
 function sh(cmd, args) {

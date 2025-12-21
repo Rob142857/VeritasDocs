@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veritas Documents</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20251221">
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .hero h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      max-width: 60ch;
+    }
+
+    .hero ul {
+      margin: 0.75rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .hero li { margin: 0.4rem 0; }
+
+    .cta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .aside {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+      .aside {
+        -webkit-backdrop-filter: blur(var(--blur));
+        backdrop-filter: blur(var(--blur));
+      }
+    }
+
+    .aside h3 {
+      font-size: 1rem;
+      font-weight: 650;
+      margin-bottom: 0.6rem;
+    }
+
+    .aside p {
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .aside a { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1 class="logo"><a href="/" style="color: inherit; text-decoration: none;">Veritas Documents</a></h1>
+      <nav class="nav" aria-label="Primary">
+        <a href="/" class="active">Home</a>
+        <a href="/search">Search</a>
+        <a href="/docs">Docs</a>
+        <a href="/login-keypack.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="card" style="padding: 1.75rem;">
+        <div class="hero">
+          <div>
+            <h2>Immutable legal records. Quantum-proof verification.</h2>
+            <p>
+              Store and prove documents with cryptographic finality.
+              Built for legal terminology, audit trails, and long-term integrity.
+            </p>
+
+            <ul>
+              <li><strong>Zero-knowledge:</strong> private keys never leave your device.</li>
+              <li><strong>Post-quantum:</strong> Kyber-768 encryption + Dilithium-2 signatures.</li>
+              <li><strong>Immutable proof:</strong> VDC chain + IPFS + Ethereum anchoring.</li>
+            </ul>
+
+            <div class="cta">
+              <a class="btn btn-primary" href="/login-keypack.html">Log In (Keypack)</a>
+              <a class="btn btn-secondary" href="/docs">Read Docs</a>
+              <a class="btn btn-secondary" href="/search">Search Proofs</a>
+            </div>
+          </div>
+
+          <aside class="aside">
+            <h3>Account access</h3>
+            <p>
+              Login requires your <strong>keypack</strong> and <strong>12-word recovery passphrase</strong>.
+              No private keys are sent to the server.
+            </p>
+            <p>
+              Activation is done via a time-limited link.
+            </p>
+            <a href="/activate-keypack.html">Activate (requires token link)</a>
+          </aside>
+        </div>
+      </div>
+
+      <div style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">
+        © 2025 Veritas Documents · Cryptographic integrity for legal documents
+      </div>
+    </div>
+  </main>
+</body>
+</html>

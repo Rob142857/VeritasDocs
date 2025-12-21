@@ -220,6 +220,19 @@ app.get('/public/*', async (c) => {
 
 // CSS endpoint - keeping this minimal to avoid bundle bloat
 app.get('/styles.css', async (c) => {
+  try {
+    const env = c.env as Environment;
+    const r2 = await env.VDC_STORAGE?.get('static/styles.css');
+    if (r2) {
+      return c.text(await r2.text(), 200, {
+        'Content-Type': 'text/css; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600'
+      });
+    }
+  } catch (e) {
+    console.error('Error loading styles.css from R2:', e);
+  }
+
   const css = `:root {
   --primary-color: #2563eb;
   --primary-hover: #1d4ed8;
@@ -3823,7 +3836,16 @@ app.get('/cloudflare-resources', async (c) => {
 });
 
 // Serve the main application (SPA - handles client-side routing)
-app.get('/', (c) => c.html(appHTML));
+app.get('/', async (c) => {
+  try {
+    const env = c.env;
+    const r2 = await env.VDC_STORAGE?.get('static/landing.html');
+    if (r2) {
+      return c.html(await r2.text());
+    }
+  } catch {}
+  return c.html(appHTML);
+});
 app.get('/activate', (c) => c.html(appHTML));
 app.get('/dashboard', (c) => c.html(appHTML));
 app.get('/create-asset', (c) => c.html(appHTML));

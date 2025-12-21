@@ -7,28 +7,38 @@
   <link rel="stylesheet" href="/static/styles.css">
   <style>
     .file-upload-area {
-      border: 2px dashed #cbd5e1;
-      border-radius: 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
       padding: 2rem;
       text-align: center;
-      background: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
       cursor: pointer;
       transition: all 0.3s;
     }
     .file-upload-area:hover {
-      border-color: #3b82f6;
-      background: #eff6ff;
+      border-color: rgba(124, 92, 255, 0.55);
+      background: rgba(255, 255, 255, 0.10);
     }
     .file-upload-area.dragover {
-      border-color: #3b82f6;
-      background: #dbeafe;
+      border-color: rgba(124, 92, 255, 0.70);
+      background: rgba(124, 92, 255, 0.14);
     }
     .file-info {
       margin-top: 1rem;
       padding: 0.75rem;
-      background: #e0f2fe;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
       font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+      .file-upload-area,
+      .file-info {
+        -webkit-backdrop-filter: blur(var(--blur));
+        backdrop-filter: blur(var(--blur));
+      }
     }
   </style>
 </head>

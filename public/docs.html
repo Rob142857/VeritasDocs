@@ -4,220 +4,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Documentation - Veritas Documents</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            color: #667eea;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #666;
-            font-size: 1.1em;
-        }
-
-        nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #667eea;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: all 0.3s;
-            display: inline-block;
-        }
-
-        nav a:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        .content {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-
-        .doc-section {
-            margin-bottom: 40px;
-        }
-
-        .doc-section h2 {
-            color: #667eea;
-            font-size: 1.8em;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
-        }
-
-        .doc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .doc-card {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            padding: 20px;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .doc-card:hover {
-            border-color: #667eea;
-            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
-            transform: translateY(-2px);
-        }
-
-        .doc-card h3 {
-            color: #333;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .doc-card .icon {
-            font-size: 1.5em;
-        }
-
-        .doc-card p {
-            color: #666;
-            font-size: 0.9em;
-            line-height: 1.5;
-        }
-
-        .doc-card a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-block;
-            margin-top: 10px;
-        }
-
-        .doc-card a:hover {
-            text-decoration: underline;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 3px;
-            font-size: 0.75em;
-            font-weight: 600;
-            margin-left: 8px;
-        }
-
-        .badge-core {
-            background: #667eea;
-            color: white;
-        }
-
-        .badge-advanced {
-            background: #764ba2;
-            color: white;
-        }
-
-        .badge-reference {
-            background: #48bb78;
-            color: white;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            color: white;
-            font-size: 0.9em;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8em;
+        <link rel="stylesheet" href="/static/styles.css?v=20251221">
+        <style>
+            .content {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                padding: 1.75rem;
+                box-shadow: var(--shadow-sm);
             }
 
-            nav ul {
-                flex-direction: column;
+            @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+                .content {
+                    -webkit-backdrop-filter: blur(var(--blur));
+                    backdrop-filter: blur(var(--blur));
+                }
+            }
+
+            .page-title {
+                font-size: 2rem;
+                font-weight: 650;
+                letter-spacing: 0.2px;
+                margin-bottom: 0.25rem;
+            }
+
+            .subtitle {
+                color: var(--text-secondary);
+            }
+
+            .doc-section {
+                margin-bottom: 1.75rem;
+            }
+
+            .doc-section h2 {
+                color: var(--text-primary);
+                font-size: 1.05rem;
+                font-weight: 650;
+                margin-bottom: 0.85rem;
+                padding-bottom: 0.65rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                display: flex;
                 align-items: center;
+                gap: 0.6rem;
+                flex-wrap: wrap;
             }
 
             .doc-grid {
-                grid-template-columns: 1fr;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1rem;
+                margin-top: 0.75rem;
             }
 
-            .content {
-                padding: 20px;
+            .doc-card {
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: var(--radius-md);
+                padding: 1.25rem;
+                transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s;
             }
-        }
-    </style>
+
+            @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+                .doc-card {
+                    -webkit-backdrop-filter: blur(var(--blur));
+                    backdrop-filter: blur(var(--blur));
+                }
+            }
+
+            .doc-card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-md);
+                border-color: rgba(255, 255, 255, 0.22);
+            }
+
+            .doc-card h3 {
+                color: var(--text-primary);
+            }
+
+            .doc-card p {
+                color: var(--text-secondary);
+            }
+
+            .doc-card a {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                margin-top: 0.6rem;
+            }
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                padding: 0.2rem 0.6rem;
+                border-radius: 999px;
+                font-size: 0.75rem;
+                font-weight: 650;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(255, 255, 255, 0.08);
+                color: var(--text-secondary);
+            }
+
+            .badge-core { border-color: rgba(124, 92, 255, 0.26); background: rgba(124, 92, 255, 0.16); color: rgba(242, 240, 255, 0.92); }
+            .badge-advanced { border-color: rgba(124, 92, 255, 0.22); background: rgba(255, 255, 255, 0.10); color: var(--text-primary); }
+            .badge-reference { border-color: rgba(34, 197, 94, 0.24); background: rgba(34, 197, 94, 0.14); color: rgba(230, 255, 240, 0.92); }
+
+            footer {
+                color: var(--text-muted);
+                text-align: center;
+                margin-top: 1.25rem;
+                padding: 0.5rem 0;
+                font-size: 0.9rem;
+            }
+
+            .footer-links {
+                margin-top: 0.5rem;
+                display: flex;
+                justify-content: center;
+                gap: 0.75rem;
+                flex-wrap: wrap;
+            }
+
+            .footer-links a {
+                color: var(--text-secondary);
+                text-decoration: none;
+            }
+
+            .footer-links a:hover {
+                color: var(--text-primary);
+            }
+
+            @media (max-width: 768px) {
+                .content { padding: 1.25rem; }
+                .page-title { font-size: 1.6rem; }
+            }
+        </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📚 Veritas Documents</h1>
-            <p class="subtitle">Comprehensive Documentation Portal</p>
+        <header class="header">
+            <div class="container">
+                <h1 class="logo"><a href="/" style="color: inherit; text-decoration: none;">Veritas Documents</a></h1>
+                <nav class="nav" aria-label="Primary">
+                    <a href="/">Home</a>
+                    <a href="/search">Search</a>
+                    <a href="/docs" class="active">Docs</a>
+                    <a href="/cloudflare-resources">Cloudflare</a>
+                    <a href="https://github.com/Rob142857/VeritasDocs" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </nav>
+            </div>
         </header>
 
-        <nav>
-            <ul>
-                <li><a href="/">🏠 Home</a></li>
-                <li><a href="/docs">📖 Documentation</a></li>
-                <li><a href="/docs/cloudflare-resources">☁️ Cloudflare Resources</a></li>
-                <li><a href="https://github.com/Rob142857/VeritasDocs" target="_blank">💻 GitHub</a></li>
-            </ul>
-        </nav>
-
-        <div class="content">
+        <main class="main">
+            <div class="container">
+                <div class="content">
+                    <div style="margin-bottom: 1.25rem;">
+                        <div class="page-title">Documentation</div>
+                        <div class="subtitle">Comprehensive documentation portal</div>
+                    </div>
             <!-- Core Documentation -->
             <div class="doc-section">
                 <h2>Core Architecture <span class="badge badge-core">Essential</span></h2>
@@ -327,10 +272,18 @@
             </div>
         </div>
 
-        <footer>
-            <p>&copy; 2025 Veritas Documents. Built with Cloudflare Workers, R2, KV, and IPFS.</p>
-            <p>Powered by post-quantum cryptography (Kyber-768 + Dilithium-2)</p>
-        </footer>
-    </div>
+                </div>
+
+                <footer>
+                    <div>© 2025 Veritas Documents · Cloudflare Workers + R2 + KV + IPFS</div>
+                    <div>Post-quantum cryptography: Kyber-768 + Dilithium-2</div>
+                    <div class="footer-links">
+                        <a href="/">Open App</a>
+                        <a href="/login-keypack.html">Keypack Login</a>
+                        <a href="/cloudflare-resources">Cloudflare Resources</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
 </body>
 </html>
